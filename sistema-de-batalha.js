@@ -3,13 +3,13 @@
 class Personagem {
     // Atributos (default - automático)
     nome;
-    poderDeAtaque;
+    poderAtaque;
     #hp;
 
     // Métodos
     constructor(nome, poderAtaque) {
         this.nome = nome;
-        this.poderDeAtaque = Number(poderAtaque);
+        this.poderAtaque = Number(poderAtaque);
         this.#hp = 100;
     }
 
@@ -49,14 +49,14 @@ class Guerreiro extends Personagem {
         this.forcaFisica = forcaFisica;
    }
     atacar(alvo) {
-        const dano = this.poderDeAtaque + this.forcaFisica;
+        const dano = this.poderAtaque + this.forcaFisica;
 
         return `${this.nome} atacou ${alvo} causando ${dano} de dano em alvo com um golpe de espada!`;
    }
 }
 
 
-const guerreiro1 = new Guerreiro('Trystan Maverine', 50, 30);
+const guerreiro1 = new Guerreiro('Trystan Maverine', 50, 50);
 console.log(guerreiro1.atacar('Tom Griffin'));
 
 
@@ -68,7 +68,7 @@ class Mago extends Personagem {
     }
 
     atacar(alvo) {
-        const dano = this.poderDeAtaque + (this.poderMagico * 2);
+        const dano = this.poderAtaque + (this.poderMagico * 2);
 
         return `${this.nome} atacou ${alvo} causando ${dano} de dano em alvo com magia de fogo!`;
     }
@@ -76,24 +76,51 @@ class Mago extends Personagem {
 
 const mago1 = new Mago('Mike Starfire', 40, 20);
 console.log(mago1.atacar('Evie Sage'));
+console.log(''); 
 
 
 // Polimorfismo
 // Batalha
 
 console.log(`--------- Início - Batalha ---------`);
+console.log(''); 
 
 console.log(mago1.exibirStatus());
 console.log(guerreiro1.exibirStatus());
+console.log('');
 
 console.log(`--------- Durante a Batalha ---------`);
+console.log(''); 
 
+// Mago ataca primeiro 
 console.log(mago1.atacar(guerreiro1.nome));
-const danoDoMago = mago1.poderDeAtaque + (mago1.poderMagico * 2);
-console.log(guerreiro1.receberDano(danoDoMago));
+const danoDoMago1 = mago1.poderAtaque + (mago1.poderMagico * 2);
+console.log(guerreiro1.receberDano(danoDoMago1));
 console.log(guerreiro1.exibirStatus());
+console.log('');
 
-console.log(guerreiro1.atacar(mago1.nome));
-const danoDoGuerreiro = guerreiro1.poderDeAtaque + guerreiro1.forcaFisica;
-console.log(mago1.receberDano(danoDoGuerreiro));
-console.log(mago1.exibirStatus());
+// Guerreiro contra-ataca se estiver vivo
+
+if (guerreiro1.exibirStatus().includes('vivo')) {
+    console.log(guerreiro1.atacar(mago1.nome));
+    const danoDoGuerreiro1 = guerreiro1.poderAtaque + guerreiro1.forcaFisica;
+    console.log(mago1.receberDano(danoDoGuerreiro1));
+    console.log(mago1.exibirStatus());
+}
+console.log('');
+
+console.log(`--------- Fim - Batalha ---------`); 
+console.log(''); 
+
+// Resultados finais
+
+console.log(mago1.exibirStatus()); 
+console.log(guerreiro1.exibirStatus()); 
+
+if (mago1.exibirStatus().includes('derrotado')) {
+    console.log(`🏆${guerreiro1.nome} venceu a batalha!`); 
+} else if (guerreiro1.exibirStatus().includes('derrotado')) {
+    console.log(`🏆${mago1.nome} venceu a batalha!`); 
+} else {
+    console.log(`A batalha terminou sem vencedores! Ambos os personagen estão vivos!`);
+}
